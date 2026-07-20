@@ -1,51 +1,50 @@
 package com.example.studentmanagement.controller;
 
-
 import java.util.List;
 
-import com.example.studentmanagement.service.IStudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.studentmanagement.entity.Student;
-
+import com.example.studentmanagement.service.IStudentService;
 
 @RestController
 @RequestMapping("/students")
-public class StudentController implements IStudentController{
-
+@CrossOrigin(origins = "*")
+public class StudentController {
 
     @Autowired
     private IStudentService studentService;
 
-
-
-    // CREATE
-
+    // Create Student
     @PostMapping
-    public Student addStudent(@RequestBody Student student){
+    public Student addStudent(@RequestBody Student student) {
         return studentService.createStudent(student);
     }
 
-
-
-    // READ
+    // Get All Students
     @GetMapping
-    public List<Student> getStudents(){
+    public List<Student> getStudents() {
         return studentService.getStudents();
     }
-// update
+
+    // Get Student By ID
+    @GetMapping("/{id}")
+    public Student getStudentById(@PathVariable Integer id) {
+        return studentService.getStudentById(id);
+    }
+
+    // Update Student
     @PutMapping("/{id}")
-    public Student updatestudent (@PathVariable int id,@RequestBody Student student){
-        return studentService.updatestudent(id,student);
+    public Student updateStudent(@PathVariable Integer id,
+                                 @RequestBody Student student) {
+        return studentService.updatestudent(id, student);
     }
-//    delete
+
+    // Delete Student
     @DeleteMapping("/{id}")
-public String Deletestudent(@PathVariable int id)
-    {
-       studentService.Deletestudent(id);
-       return "Your record deleted successfully";
+    public String deleteStudent(@PathVariable Integer id) {
+        studentService.Deletestudent(id);
+        return "Student deleted successfully.";
     }
-
-
 }
